@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register Booking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="heart-bg"></div>
+  <div class="form-container">
+    <h2>Book a Resource</h2>
+    <form onsubmit="return registerBooking(event)">
+      <input type="text" id="studentName" placeholder="Student Name" required />
+      <input type="date" id="dob" required />
+      <input type="time" id="time" required />
+      <label for="books">Choose a Book (optional):</label>
+      <select id="books">
+        <option value="">--None--</option>
+        <option value="Java">Java</option>
+        <option value="Python">Python</option>
+        <option value="HTML">HTML</option>
+        <option value="CSS">CSS</option>
+      </select>
+      <button type="submit">Register</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

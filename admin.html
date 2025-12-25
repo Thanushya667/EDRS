@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="heart-bg"></div>
+  <div class="form-container">
+    <h2>📋 Booking Requests</h2>
+    <ul id="bookingList"></ul>
+    <a href="index.html">Logout</a>
+  </div>
+  <script>
+    const bookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+    const list = document.getElementById("bookingList");
+    if (bookings.length === 0) {
+      list.innerHTML = "<li>No bookings found.</li>";
+    } else {
+      bookings.forEach((b) => {
+        const li = document.createElement("li");
+        li.textContent = `${b.name} | DOB: ${b.dob} | Time: ${b.time} | Book: ${b.book}`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
